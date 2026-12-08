@@ -40,18 +40,3 @@ firestore.rules paste into Firebase Console
    (The collection is called `rides`, so the rules must be this file.)
 4. `npm install`, then `npx expo start`, scan the QR code with **Expo Go** (SDK 58).
 5. **APK:** change `android.package` in `app.json`, then `eas build -p android --profile production`.
-
-## How the game works (viva notes)
-- **Rules and drawing are separate.** `utils/gameEngine.ts` has only numbers and rules. `app/game.tsx` draws them.
-- **Loop:** `requestAnimationFrame` → `step(world, dt)` → `setFrame` (draw again). `dt` = seconds since the last frame, so movement = speed × dt and the game runs the same on every phone.
-- **Jump physics:** each frame `vy -= gravity × dt` and `y += vy × dt`. A tap sets `vy` to a big upward number. Gravity does the rest.
-- **Tap buffer:** a tap is remembered for 0.15 s, so tapping just before landing still jumps.
-- **Obstacles:** a distance counter creates one every so often. The gap is always longer than one jump, so every obstacle can be cleared.
-- **Collision:** two rectangles overlap (boxes are 10 to 30% smaller than the pictures).
-- **Endless background:** 4 layers move at different speeds (parallax). Each layer is drawn twice, side by side, and `shift % width` makes it loop.
-- **Drawing:** the bike and obstacles are made only from rounded `View`s. The bike uses two helpers, `Line` and `Dot`.
-- **Sky:** `mix()` blends two colours, so the sky fades smoothly into the next stage.
-- **Saving:** when the ride ends `createRide()` runs; if the network fails there is a "Try again" button.
-- **Security:** Firestore rules let a rider create a ride only for himself and edit only the `note` of his own ride.
-
-See `STUDY-GUIDE.md` for a slow, step-by-step explanation.
