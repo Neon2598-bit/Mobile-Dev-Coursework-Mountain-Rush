@@ -57,6 +57,7 @@ export default function Login () {
             <Text className='-mt-2 font-display text-5xl text-[#FF7A33]'>RUSH</Text>
           </View>
         </MountainScene>
+
         <View className='-mt-6 flex-1 rounded-t-[28px] bg-[#0E1F1C] px-6 pt-6 pb-8'>
           <View className='mb-6 flex-row'>
             {(['login', 'register'] as const).map(m => (

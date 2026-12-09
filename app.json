@@ -17,7 +17,7 @@
         "foregroundImage": "./assets/images/adaptive-icon.png"
       },
       "edgeToEdgeEnabled": true,
-      "package": "com.yourname.mountainrush"
+      "package": "com.neon98_26.mountainrush"
     },
     "web": {
       "output": "single",
@@ -36,7 +36,15 @@
       ]
     ],
     "extra": {
-      "router": {}
-    }
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "343dd048-30e8-4977-a8e5-f87d7dd10917"
+      }
+    },
+    "owner": "neon9826s-team"
   }
 }

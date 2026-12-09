@@ -13,8 +13,9 @@ const Line = ({ a, b, t, color, R }: { a: Pt; b: Pt; t: number; color: string; R
 const Dot = ({ c, r, color, R }: { c: Pt; r: number; color: string; R: number }) => (
   <View style={{ position: 'absolute', left: (c[0] - r) * R, top: (c[1] - r) * R, width: 2 * r * R, height: 2 * r * R, borderRadius: r * R, backgroundColor: color }} />
 )
+
 const Wheel = ({ c, R, angle }: { c: Pt; R: number; angle: number }) => {
-  const inner = 2 * R - 2 * (R * 0.16) 
+  const inner = 2 * R - 2 * (R * 0.16)
   const spoke = (deg: number) => (
     <View key={deg} style={{ position: 'absolute', left: 0, top: inner / 2 - 1, width: inner, height: 2, backgroundColor: '#7E8A90', transform: [{ rotate: `${deg}deg` }] }} />
   )

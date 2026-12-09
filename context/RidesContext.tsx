@@ -58,6 +58,7 @@ export const RidesProvider = ({ children }: { children: ReactNode }) => {
       setLoading(false)
     }
   }, [])
+
   const createRide = useCallback(async (distance: number) => {
     const created = await addRide(distance)
     setMyRides(list => [created, ...list])

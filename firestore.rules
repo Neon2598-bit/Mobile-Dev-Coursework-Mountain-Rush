@@ -2,14 +2,11 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
     match /rides/{id} {
-      // any logged-in rider can read (needed for the Top 10)
       allow read: if request.auth != null;
-      // you can only create a ride for yourself, and the distance must be a number >= 0
       allow create: if request.auth != null
                     && request.resource.data.userId == request.auth.uid
                     && request.resource.data.distance is int
                     && request.resource.data.distance >= 0;
-      // you can only change YOUR ride, and only the "note" field
       allow update: if request.auth != null
                     && resource.data.userId == request.auth.uid
                     && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['note']);

@@ -5,13 +5,13 @@ import AsyncStorage from '@react-native-async-storage/async-storage'
 import { getFirestore } from 'firebase/firestore'
 
 const firebaseConfig = {
-  apiKey: 'PASTE_YOUR_API_KEY',
-  authDomain: 'your-project.firebaseapp.com',
-  projectId: 'your-project',
-  storageBucket: 'your-project.firebasestorage.app',
-  messagingSenderId: '000000000000',
-  appId: '1:000000000000:web:xxxxxxxxxxxxxxxx'
-}
+  apiKey: "AIzaSyB7qnbpBId4C_YZmUszbDIHH1XIa0rJzOE",
+  authDomain: "tuk-rush.firebaseapp.com",
+  projectId: "tuk-rush",
+  storageBucket: "tuk-rush.firebasestorage.app",
+  messagingSenderId: "538074553716",
+  appId: "1:538074553716:web:497d5db83bcf3bbf172021"
+};
 
 const app = getApps().length ? getApp() : initializeApp(firebaseConfig)
 
